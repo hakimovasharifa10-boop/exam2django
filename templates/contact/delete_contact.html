@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <h1>Delete contact</h1>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <p>Are you sure  to delete {{ contact.name }}?</p>
+        <button type="submit">Delete</button>
+    </form>
+    <p style="color: rgb(21, 0, 255);">{{ error }}</p>
+{% endblock %}

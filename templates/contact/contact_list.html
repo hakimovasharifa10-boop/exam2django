@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <a href="{% url 'create_contact' %}">Add contact</a>
+    <h1>My contacts</h1>
+
+    {% for contact in contacts %}
+        <div>
+            {% if contact.photo %}
+                <img src="{{ contact.photo.url }}" alt="{{ contact.name }}">
+            {% endif %}
+            <p><b>Your Name:</b> {{ contact.name }}</p>
+            <p><b>Ypur Phone:</b> {{ contact.phone }}</p>
+            <a href="{% url 'update_contact' contact.id %}">Update</a>
+            <a href="{% url 'delete_contact' contact.id %}">Delete</a>
+        </div>
+        <hr>
+    {% empty %}
+        <p>You dont have any contacts yet!!!</p>
+    {% endfor %}
+{% endblock %}

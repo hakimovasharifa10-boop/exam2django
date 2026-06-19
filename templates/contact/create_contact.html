@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <h1>{{ title }}</h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="name">Name</label>
+        <input required type="text" name="name" value="{{ contact.name|default:'' }}"> <br>
+
+        <label for="phone">Phone</label>
+        <input required type="text" name="phone" value="{{ contact.phone|default:'' }}"> <br>
+
+        <label for="photo">Photo</label>
+        <input type="file" name="photo"> <br>
+
+        {% if contact.photo %}
+            <img src="{{ contact.photo.url }}" alt="{{ contact.name }}">
+        {% endif %}
+
+        <button type="submit">{{ title }}</button>
+    </form>
+    <p style="color: rgb(0, 17, 255);">{{ error }}</p>
+{% endblock %}
